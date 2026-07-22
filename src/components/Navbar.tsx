@@ -28,15 +28,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setActiveTab('home')}
             className="flex items-center space-x-3 cursor-pointer group"
           >
-            <div className="bg-gradient-to-tr from-indigo-600 to-blue-500 p-2 rounded-xl text-white shadow-lg group-hover:scale-105 transition-transform">
-              <Compass className="w-6 h-6" />
+            <div className="bg-gradient-to-tr from-indigo-500 via-purple-600 to-pink-500 p-2.5 rounded-xl text-white shadow-lg shadow-indigo-900/50 group-hover:scale-105 transition-all">
+              <Compass className="w-6 h-6 animate-pulse" />
             </div>
             <div>
-              <span className="font-bold text-base sm:text-lg tracking-tight text-white block leading-tight">
-                Pemetaan Minat &amp; Karir
-              </span>
-              <span className="text-[11px] font-medium text-indigo-400 block tracking-wider uppercase">
-                Kurikulum Merdeka
+              <div className="flex items-center space-x-1.5">
+                <span className="font-black text-xl sm:text-2xl tracking-tight text-white block leading-tight font-sans">
+                  Arah<span className="text-indigo-400">Cita</span>
+                </span>
+                <span className="text-[10px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-1.5 py-0.5 rounded uppercase tracking-wider">
+                  EdTech
+                </span>
+              </div>
+              <span className="text-[10px] font-medium text-slate-400 block tracking-wider uppercase">
+                Navigasi Karir &amp; Potensi Siswa
               </span>
             </div>
           </div>

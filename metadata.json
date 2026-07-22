@@ -1,6 +1,6 @@
 {
-  "name": "Aplikasi Pemetaan Minat, Bakat & Karir Siswa",
-  "description": "Aplikasi EdTech Pemetaan Gaya Belajar, Kecerdasan Majemuk, Minat RIASEC, dan Perencanaan Karir Kurikulum Merdeka.",
+  "name": "ArahCita - Pemetaan Minat, Bakat & Karir Siswa",
+  "description": "ArahCita: Platform EdTech Bimbingan & Konseling Terpadu untuk Pemetaan Gaya Belajar, Kecerdasan Majemuk, Minat RIASEC, dan Perencanaan Karir Kurikulum Merdeka.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

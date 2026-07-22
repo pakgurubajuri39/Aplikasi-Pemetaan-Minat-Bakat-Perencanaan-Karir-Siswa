@@ -8,13 +8,15 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 print:hidden">
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-3 mb-3">
-              <div className="bg-indigo-600 text-white p-2 rounded-lg">
+              <div className="bg-gradient-to-tr from-indigo-500 to-purple-600 text-white p-2 rounded-xl shadow-md">
                 <Compass className="w-5 h-5" />
               </div>
-              <span className="font-bold text-lg text-white">Aplikasi Pemetaan Siswa</span>
+              <span className="font-extrabold text-xl text-white tracking-tight">
+                Arah<span className="text-indigo-400">Cita</span>
+              </span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-md">
-              Sistem Informasi Pemetaan Minat, Bakat, Gaya Belajar &amp; Perencanaan Karir berbasis Kurikulum Merdeka untuk membimbing masa depan peserta didik.
+              ArahCita adalah sistem navigasi bakat &amp; perencanaan karir berbasis Kurikulum Merdeka untuk membimbing masa depan peserta didik secara presisi dan terukur.
             </p>
           </div>
 
@@ -49,7 +51,7 @@ export const Footer: React.FC = () => {
 
         <div className="pt-6 border-t border-slate-800 print:border-t print:border-slate-300 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left text-sm font-medium">
           <p className="text-slate-400 print:text-slate-900 font-bold tracking-wide">
-            @copyright Pak GuruAI
+            &copy; {new Date().getFullYear()} ArahCita EdTech &bull; Pak GuruAI
           </p>
           <p className="text-slate-500 text-xs mt-2 sm:mt-0 print:hidden">
             Versi 2.0 Client-Side Storage &bull; Siap Cetak Rapor Pemetaan

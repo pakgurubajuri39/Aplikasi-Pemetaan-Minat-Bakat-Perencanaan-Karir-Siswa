@@ -37,13 +37,18 @@ export const PrintReport: React.FC<PrintReportProps> = ({ record, onBack }) => {
 
       {/* FORMAL PRINTABLE REPORT DOCUMENT */}
       <div className="bg-white p-8 sm:p-12 rounded-2xl border border-emerald-300 print:border-none shadow-lg print:shadow-none print:p-0 font-serif text-slate-900 leading-normal">
-        {/* KOP LAPORAN RESMI - GENZI ACADEMY */}
-        <div className="border-b-4 border-double border-emerald-900 pb-4 mb-6 text-center">
-          <h2 className="text-xl sm:text-2xl font-black text-emerald-950 uppercase font-sans tracking-wide">
-            GenZi Academy
-          </h2>
-          <p className="text-xs sm:text-sm font-bold font-sans text-slate-800 uppercase tracking-wide mt-1">
-            LAPORAN ASESMEN PEMETAAN GAYA BELAJAR, KECERDASAN &amp; PERENCANAAN KARIR
+        {/* KOP LAPORAN RESMI - ARAHCITA EDTECH */}
+        <div className="border-b-4 border-double border-indigo-900 pb-4 mb-6 text-center">
+          <div className="flex items-center justify-center space-x-2 mb-1">
+            <h2 className="text-2xl sm:text-3xl font-black text-indigo-950 uppercase font-sans tracking-wide">
+              ARAHCITA EDTECH
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm font-extrabold font-sans text-slate-800 uppercase tracking-widest mt-1">
+            LAPORAN RESMI ASESMEN PEMETAAN GAYA BELAJAR, KECERDASAN &amp; REKOMENDASI KARIR SISWA
+          </p>
+          <p className="text-[11px] font-sans text-slate-500 mt-0.5">
+            Navigasi Bakat &amp; Potensi Peserta Didik &bull; Standard Bimbingan Konseling Kurikulum Merdeka
           </p>
         </div>
 

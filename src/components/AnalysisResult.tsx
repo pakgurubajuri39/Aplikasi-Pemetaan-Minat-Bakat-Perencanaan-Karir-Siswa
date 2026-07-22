@@ -131,7 +131,7 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({
       <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 text-indigo-950 space-y-2">
         <h4 className="font-bold text-sm flex items-center space-x-2 text-indigo-900">
           <Sparkles className="w-4 h-4 text-indigo-600" />
-          <span>Rangkuman Matriks Pemetaan Kurikulum Merdeka</span>
+          <span>Matriks Analisis Navigasi Karir ArahCita</span>
         </h4>
         <p className="text-xs sm:text-sm text-indigo-900/90 leading-relaxed">
           {recommendations.summaryNote}

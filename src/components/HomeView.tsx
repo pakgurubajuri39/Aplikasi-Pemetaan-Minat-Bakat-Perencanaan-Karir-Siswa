@@ -36,17 +36,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-700/60 text-indigo-300 text-xs font-semibold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/90 border border-indigo-700/60 text-indigo-300 text-xs font-semibold tracking-wide">
               <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Platform EdTech Bimbingan &amp; Konseling</span>
+              <span>ArahCita &bull; Navigasi Karir &amp; Potensi Siswa</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Aplikasi Pemetaan Minat, Bakat &amp; Perencanaan Karir Siswa
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+              <span className="text-indigo-400">ArahCita</span>: Pemetaan Minat, Bakat &amp; Karir Siswa
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              Solusi digital terpadu untuk Guru Bimbingan Konseling (BK) dan Wali Kelas dalam menganalisis Gaya Belajar, 8 Kecerdasan Majemuk Howard Gardner, serta Tipe Karir RIASEC guna merekomendasikan Mata Pelajaran Pilihan Fase F Kurikulum Merdeka.
+              Platform EdTech Bimbingan &amp; Konseling terpadu untuk menganalisis Gaya Belajar (VAK), 8 Kecerdasan Majemuk Howard Gardner, serta Tipe Karir Holland RIASEC guna merekomendasikan Mata Pelajaran Pilihan Fase F Kurikulum Merdeka dan Studi Lanjut secara presisi.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
@@ -103,13 +103,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section id="fitur-utama" className="space-y-8">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-indigo-600 font-bold text-xs uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-            Fitur Lengkap &amp; Otomatis
+            Platform EdTech ArahCita
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            6 Fitur Utama Pemetaan Siswa
+            6 Ekosistem Fitur Pemetaan ArahCita
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
-            Dirancang khusus sesuai standar Kurikulum Merdeka untuk menyajikan analisis komprehensif bagi sekolah.
+            Ekosistem terpadu ArahCita dirancang khusus sesuai standar Bimbingan &amp; Konseling Kurikulum Merdeka.
           </p>
         </div>
 
