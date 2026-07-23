@@ -40,7 +40,7 @@ export function calculateRecommendations(
 
   const analisisRaporNote = filledSemestersCount > 0
     ? `Analisis Rapor Aktif: Berjalan berdasarkan ${filledSemestersCount} Semester terdata. Mapel dominan akademik: ${topReportSubjects.slice(0, 3).map(s => `${s.subject} (${s.avg})`).join(', ')}.`
-    : 'Analisis Rapor: Berjalan berdasarkan Mapel Unggulan awal siswa.';
+    : 'Analisis Tanpa Rapor: Evaluasi berjalan penuh berbasis Minat RIASEC, Kecerdasan Majemuk, Gaya Belajar & Pemetaan Mandiri Siswa.';
 
   // Automatically add top report subjects to electives set
   topReportSubjects.slice(0, 4).forEach((item) => {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { AssessmentRecord } from '../types';
 import { Printer, ArrowLeft } from 'lucide-react';
+import { getRiasecCareerRecommendations, getVakStudyStrategies } from '../data/careerAndStudyTips';
 
 interface PrintReportProps {
   record: AssessmentRecord;
@@ -9,6 +10,8 @@ interface PrintReportProps {
 
 export const PrintReport: React.FC<PrintReportProps> = ({ record, onBack }) => {
   const { student, gayaBelajar, kecerdasan, riasec, recommendations } = record;
+  const vakTips = getVakStudyStrategies(gayaBelajar.dominant, gayaBelajar);
+  const riasecCareers = getRiasecCareerRecommendations(riasec);
 
   const handleTriggerPrint = () => {
     window.print();
@@ -255,13 +258,17 @@ export const PrintReport: React.FC<PrintReportProps> = ({ record, onBack }) => {
               </ul>
             </div>
 
-            <div className="border border-slate-300 rounded-lg p-3 bg-slate-50">
-              <p className="font-bold text-slate-900 mb-1">Prospek Karir Masa Depan:</p>
-              <ul className="list-disc list-inside space-y-0.5 font-semibold text-slate-900">
-                {recommendations.careerPaths.map((k, idx) => (
-                  <li key={idx}>{k}</li>
+            <div className="border border-slate-300 rounded-lg p-3 bg-slate-50 col-span-2">
+              <p className="font-bold text-slate-900 mb-1">Rekomendasi Profesi Karir Berbasis RIASEC ({riasec.hollandCode}):</p>
+              <div className="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-800">
+                {riasecCareers.map((c, idx) => (
+                  <div key={idx} className="bg-white p-2 border border-slate-200 rounded">
+                    <span className="font-bold text-emerald-900 block">{c.title} ({c.matchScore}% Match)</span>
+                    <span className="text-[10px] text-slate-600 block">{c.description}</span>
+                    <span className="text-[10px] text-emerald-700 font-semibold mt-0.5 block">Jurusan: {c.recommendedMajors.join(', ')}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
         </div>

@@ -21,14 +21,15 @@ export const LoginCard: React.FC<LoginCardProps> = ({ onLoginSuccess }) => {
     const trimmedUser = username.trim().toLowerCase();
     const trimmedPass = password.trim();
 
-    // Authenticate credentials
+    // Authenticate credentials (supports 'achmad' / 'aulia' and 'admin' credentials)
     if (
-      trimmedUser === 'admin' &&
-      (trimmedPass === 'bajuri39' || trimmedPass === 'bismillah')
+      (trimmedUser === 'achmad' && trimmedPass === 'aulia') ||
+      (trimmedUser === 'admin' && (trimmedPass === 'aulia' || trimmedPass === 'bajuri39' || trimmedPass === 'bismillah'))
     ) {
-      setSuccessMsg('Login Berhasil! Mengalihkan ke Dashboard Guru BK...');
+      const displayName = trimmedUser === 'achmad' ? 'Achmad (Guru BK)' : 'Admin BK';
+      setSuccessMsg(`Login Berhasil! Selamat datang ${displayName}. Mengalihkan ke Dashboard...`);
       const session: UserSession = {
-        username: 'admin',
+        username: trimmedUser === 'achmad' ? 'achmad' : 'admin',
         role: 'admin',
         isLoggedIn: true,
       };
@@ -36,7 +37,7 @@ export const LoginCard: React.FC<LoginCardProps> = ({ onLoginSuccess }) => {
         onLoginSuccess(session);
       }, 600);
     } else {
-      setErrorMsg('Username atau password tidak sesuai. Sila periksa kembali.');
+      setErrorMsg('Username atau password tidak sesuai. Gunakan Username: achmad, Password: aulia');
     }
   };
 
@@ -51,7 +52,7 @@ export const LoginCard: React.FC<LoginCardProps> = ({ onLoginSuccess }) => {
         </div>
         <h3 className="text-xl font-bold text-slate-900">Login Administrator / Guru BK</h3>
         <p className="text-xs text-slate-500 mt-1">
-          Akses Sistem Pemetaan Minat &amp; Karir Siswa
+          Akses Sistem Pemetaan Minat &amp; Karir Siswa ArahCita
         </p>
       </div>
 
@@ -83,7 +84,7 @@ export const LoginCard: React.FC<LoginCardProps> = ({ onLoginSuccess }) => {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Masukkan username (admin)"
+              placeholder="Username (contoh: achmad)"
               className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-slate-900 font-medium"
             />
           </div>

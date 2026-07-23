@@ -14,6 +14,16 @@ import {
   Sparkles,
   ArrowLeft,
   Share2,
+  Eye,
+  Headphones,
+  Zap,
+  Target,
+  TrendingUp,
+  Lightbulb,
+  CheckCircle2,
+  Star,
+  BookMarked,
+  Building2,
 } from 'lucide-react';
 import {
   Radar,
@@ -25,6 +35,10 @@ import {
   Tooltip,
 } from 'recharts';
 import { AssessmentRecord } from '../types';
+import {
+  getVakStudyStrategies,
+  getRiasecCareerRecommendations,
+} from '../data/careerAndStudyTips';
 
 interface AnalysisResultProps {
   record: AssessmentRecord;
@@ -40,6 +54,10 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({
   onBackToHistory,
 }) => {
   const { student, gayaBelajar, kecerdasan, riasec, recommendations } = record;
+
+  // Get personalized VAK strategies and RIASEC career recommendations
+  const vakTips = getVakStudyStrategies(gayaBelajar.dominant, gayaBelajar);
+  const riasecCareers = getRiasecCareerRecommendations(riasec);
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto py-4">
@@ -204,119 +222,6 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({
         );
       })()}
 
-      {/* Grid Details */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* 1. GAYA BELAJAR VAK */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
-          <div className="flex items-center space-x-3 pb-3 border-b border-slate-100">
-            <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
-              <Brain className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 text-base">Profil Gaya Belajar VAK</h3>
-              <p className="text-xs text-slate-500">Modalitas penyerapan informasi utama</p>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {/* Visual Bar */}
-            <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                <span>Visual (Penglihatan)</span>
-                <span className="font-mono">{gayaBelajar.visual}%</span>
-              </div>
-              <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                <div
-                  className="bg-blue-600 h-full rounded-full transition-all"
-                  style={{ width: `${gayaBelajar.visual}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Auditori Bar */}
-            <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                <span>Auditori (Pendengaran)</span>
-                <span className="font-mono">{gayaBelajar.auditori}%</span>
-              </div>
-              <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                <div
-                  className="bg-indigo-600 h-full rounded-full transition-all"
-                  style={{ width: `${gayaBelajar.auditori}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Kinestetik Bar */}
-            <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                <span>Kinestetik (Gerak/Praktek)</span>
-                <span className="font-mono">{gayaBelajar.kinestetik}%</span>
-              </div>
-              <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                <div
-                  className="bg-amber-600 h-full rounded-full transition-all"
-                  style={{ width: `${gayaBelajar.kinestetik}%` }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-1">
-            <span className="font-bold text-slate-900 block">Rekomendasi Strategi Belajar:</span>
-            <p className="leading-relaxed">{recommendations.gayaBelajarStrategy}</p>
-          </div>
-        </div>
-
-        {/* 2. PROFIL HOLLAND CODE RIASEC */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
-          <div className="flex items-center space-x-3 pb-3 border-b border-slate-100">
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-              <Heart className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 text-base">Minat Karir RIASEC</h3>
-              <p className="text-xs text-slate-500">
-                Holland Code Dominan: <span className="font-bold text-emerald-600">{riasec.hollandCode}</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex justify-between">
-              <span>Realistis (R):</span>
-              <span className="font-bold font-mono">{riasec.realistis}%</span>
-            </div>
-            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex justify-between">
-              <span>Investigatif (I):</span>
-              <span className="font-bold font-mono">{riasec.investigatif}%</span>
-            </div>
-            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex justify-between">
-              <span>Artistik (A):</span>
-              <span className="font-bold font-mono">{riasec.artistik}%</span>
-            </div>
-            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex justify-between">
-              <span>Sosial (S):</span>
-              <span className="font-bold font-mono">{riasec.sosial}%</span>
-            </div>
-            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex justify-between">
-              <span>Enterprising (E):</span>
-              <span className="font-bold font-mono">{riasec.enterprising}%</span>
-            </div>
-            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex justify-between">
-              <span>Konvensional (C):</span>
-              <span className="font-bold font-mono">{riasec.konvensional}%</span>
-            </div>
-          </div>
-
-          <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-950">
-            <p className="leading-relaxed">
-              Karakteristik dominan tipe <strong>{riasec.hollandCode}</strong> menunjukkan potensi tinggi pada penyelesaian masalah logis, kreativitas, dan kepemimpinan strategis.
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* RADAR CHARTS COMPONENT - VISUALISASI DINAMIS PSİKOMETRI & RIASEC */}
       <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -337,9 +242,14 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* 8 Multiple Intelligences Radar */}
           <div className="bg-slate-50/60 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-purple-900 mb-2">
-              Radar 8 Kecerdasan Majemuk (Howard Gardner)
-            </h4>
+            <div className="flex items-center justify-between w-full mb-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-purple-900">
+                Radar 8 Kecerdasan Majemuk (Howard Gardner)
+              </h4>
+              <span className="text-[10px] font-mono font-bold bg-purple-100 text-purple-900 px-2 py-0.5 rounded">
+                Top 3: {kecerdasan.topIntelligences.join(', ')}
+              </span>
+            </div>
             <div className="w-full h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart
@@ -388,9 +298,14 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({
 
           {/* RIASEC Profile Radar */}
           <div className="bg-slate-50/60 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">
-              Radar Minat Karir Holland (RIASEC)
-            </h4>
+            <div className="flex items-center justify-between w-full mb-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                Radar Minat Karir Holland (RIASEC)
+              </h4>
+              <span className="text-[10px] font-mono font-bold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">
+                Kode: {riasec.hollandCode}
+              </span>
+            </div>
             <div className="w-full h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart
@@ -434,6 +349,173 @@ export const AnalysisResult: React.FC<AnalysisResultProps> = ({
               </ResponsiveContainer>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* STRATEGI BELAJAR DIPERSONALISASI (VAK) */}
+      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div className="flex items-center space-x-3">
+            <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
+              <Lightbulb className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-base">Tips &amp; Strategi Belajar Dipersonalisasi (VAK)</h3>
+              <p className="text-xs text-slate-500">Rekomendasi metode belajar berdasarkan modalitas dominan {gayaBelajar.dominant}</p>
+            </div>
+          </div>
+          <span className={`text-xs font-extrabold px-3 py-1 rounded-full border ${vakTips.badgeColor}`}>
+            Dominan: {gayaBelajar.dominant} ({gayaBelajar[gayaBelajar.dominant.toLowerCase() as keyof typeof gayaBelajar]}%)
+          </span>
+        </div>
+
+        {/* Modalitas Bars */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-blue-50/60 border border-blue-200 p-3.5 rounded-xl space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-bold text-blue-900">
+              <span className="flex items-center gap-1.5"><Eye className="w-4 h-4 text-blue-600" /> Visual</span>
+              <span className="font-mono text-sm">{gayaBelajar.visual}%</span>
+            </div>
+            <div className="w-full bg-blue-200/80 h-2 rounded-full overflow-hidden">
+              <div className="bg-blue-600 h-full rounded-full" style={{ width: `${gayaBelajar.visual}%` }} />
+            </div>
+          </div>
+
+          <div className="bg-indigo-50/60 border border-indigo-200 p-3.5 rounded-xl space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-bold text-indigo-900">
+              <span className="flex items-center gap-1.5"><Headphones className="w-4 h-4 text-indigo-600" /> Auditori</span>
+              <span className="font-mono text-sm">{gayaBelajar.auditori}%</span>
+            </div>
+            <div className="w-full bg-indigo-200/80 h-2 rounded-full overflow-hidden">
+              <div className="bg-indigo-600 h-full rounded-full" style={{ width: `${gayaBelajar.auditori}%` }} />
+            </div>
+          </div>
+
+          <div className="bg-amber-50/60 border border-amber-200 p-3.5 rounded-xl space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-bold text-amber-900">
+              <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-amber-600" /> Kinestetik</span>
+              <span className="font-mono text-sm">{gayaBelajar.kinestetik}%</span>
+            </div>
+            <div className="w-full bg-amber-200/80 h-2 rounded-full overflow-hidden">
+              <div className="bg-amber-600 h-full rounded-full" style={{ width: `${gayaBelajar.kinestetik}%` }} />
+            </div>
+          </div>
+        </div>
+
+        {/* Personalized Tips Box */}
+        <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white p-5 rounded-2xl space-y-4">
+          <div className="flex items-center space-x-2 text-indigo-300 font-bold text-sm">
+            <Star className="w-4 h-4 text-amber-400" />
+            <span>{vakTips.title}</span>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {vakTips.summary}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-700/80 text-xs">
+            <div>
+              <span className="text-indigo-300 font-bold block mb-2">5 Teknik Belajar Paling Efektif:</span>
+              <ul className="space-y-2 text-slate-200">
+                {vakTips.coreTechniques.map((tech, idx) => (
+                  <li key={idx} className="flex items-start space-x-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{tech}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <div className="bg-slate-800/90 p-3 rounded-xl border border-slate-700 space-y-1">
+                <span className="text-amber-300 font-bold block">🏠 Lingkungan Belajar Optimal:</span>
+                <p className="text-slate-300 text-xs leading-relaxed">{vakTips.environmentTips}</p>
+              </div>
+
+              <div className="bg-slate-800/90 p-3 rounded-xl border border-slate-700 space-y-1">
+                <span className="text-emerald-300 font-bold block">📝 Strategi Menghadapi Ujian/Try-out:</span>
+                <p className="text-slate-300 text-xs leading-relaxed">{vakTips.examPrepTips}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* REKOMENDASI KARIR BERBASIS RIASEC */}
+      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div className="flex items-center space-x-3">
+            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+              <Briefcase className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-base">Rekomendasi Karir Berbasis RIASEC (Holland Code)</h3>
+              <p className="text-xs text-slate-500">Analisis presisi 3-5 profesi paling sesuai dengan profil kepribadian &amp; minat kerja siswa</p>
+            </div>
+          </div>
+          <span className="text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full">
+            Holland Code: {riasec.hollandCode}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {riasecCareers.map((career, index) => (
+            <div
+              key={career.id}
+              className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200 hover:border-emerald-300 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+            >
+              <div className="space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-[10px] font-extrabold bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded font-mono">
+                    #{index + 1} Holland {career.hollandCodeMatch}
+                  </span>
+                  <span className="text-[11px] font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <Target className="w-3 h-3 text-emerald-600" />
+                    {career.matchScore}% Match
+                  </span>
+                </div>
+
+                <h4 className="font-extrabold text-slate-900 text-sm leading-snug">
+                  {career.title}
+                </h4>
+
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {career.description}
+                </p>
+              </div>
+
+              <div className="space-y-2 text-xs pt-2 border-t border-slate-200">
+                <div>
+                  <span className="text-[11px] font-bold text-slate-500 block mb-1">Keahlian Utama:</span>
+                  <div className="flex flex-wrap gap-1">
+                    {career.keySkills.map((sk, i) => (
+                      <span key={i} className="bg-slate-200/80 text-slate-800 text-[10px] font-semibold px-2 py-0.5 rounded">
+                        {sk}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="text-[11px] font-bold text-slate-500 block mb-1">Rekomendasi Jurusan:</span>
+                  <div className="flex flex-wrap gap-1">
+                    {career.recommendedMajors.map((mj, i) => (
+                      <span key={i} className="bg-emerald-50 text-emerald-900 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded">
+                        {mj}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-[11px] pt-1 text-slate-500">
+                  <span>Prospek Karir:</span>
+                  <span className="font-bold text-emerald-700 flex items-center gap-1">
+                    <TrendingUp className="w-3 h-3" />
+                    {career.growthProspect}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

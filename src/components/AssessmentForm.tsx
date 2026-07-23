@@ -15,6 +15,10 @@ import {
   RotateCcw,
   Calculator,
   Table,
+  Check,
+  X,
+  FileText,
+  AlertCircle,
 } from 'lucide-react';
 import {
   AssessmentRecord,
@@ -80,6 +84,14 @@ export const AssessmentForm: React.FC<AssessmentFormProps> = ({
   const [tanggalAsesmen, setTanggalAsesmen] = useState(
     initialRecord?.student.tanggalAsesmen || new Date().toISOString().split('T')[0]
   );
+
+  // Toggle state whether Nilai Rapor is used in analysis or not
+  const [useRapor, setUseRapor] = useState<boolean>(() => {
+    if (initialRecord) {
+      return !!(initialRecord.student.nilaiRapor && initialRecord.student.nilaiRapor.length > 0);
+    }
+    return true; // Default enabled, can be toggled off
+  });
 
   // Report Card Grades State (Nilai Rapor Semester 1-5)
   const [raporGrades, setRaporGrades] = useState<NilaiRaporSubject[]>(() => {
@@ -160,7 +172,9 @@ export const AssessmentForm: React.FC<AssessmentFormProps> = ({
       setCatatanGuruBK(initialRecord.student.catatanGuruBK || '');
       setTanggalAsesmen(initialRecord.student.tanggalAsesmen);
 
-      if (initialRecord.student.nilaiRapor && initialRecord.student.nilaiRapor.length > 0) {
+      const hasRapor = !!(initialRecord.student.nilaiRapor && initialRecord.student.nilaiRapor.length > 0);
+      setUseRapor(hasRapor);
+      if (hasRapor && initialRecord.student.nilaiRapor) {
         setRaporGrades(initialRecord.student.nilaiRapor);
       }
 
@@ -284,14 +298,16 @@ export const AssessmentForm: React.FC<AssessmentFormProps> = ({
       return;
     }
 
-    // Prepare Nilai Rapor Data
-    const processedRapor: NilaiRaporSubject[] = raporGrades.map((g) => {
-      const filled = [g.sem1, g.sem2, g.sem3, g.sem4, g.sem5].filter(
-        (v): v is number => v !== null && v !== undefined && !isNaN(v)
-      );
-      const avg = filled.length > 0 ? Math.round((filled.reduce((a, b) => a + b, 0) / filled.length) * 10) / 10 : null;
-      return { ...g, rataRata: avg };
-    });
+    // Prepare Nilai Rapor Data (if used)
+    const processedRapor: NilaiRaporSubject[] = useRapor
+      ? raporGrades.map((g) => {
+          const filled = [g.sem1, g.sem2, g.sem3, g.sem4, g.sem5].filter(
+            (v): v is number => v !== null && v !== undefined && !isNaN(v)
+          );
+          const avg = filled.length > 0 ? Math.round((filled.reduce((a, b) => a + b, 0) / filled.length) * 10) / 10 : null;
+          return { ...g, rataRata: avg };
+        })
+      : [];
 
     // Determine final Mapel Unggulan
     const finalUnggulan =
@@ -622,153 +638,203 @@ export const AssessmentForm: React.FC<AssessmentFormProps> = ({
         </div>
       </div>
 
-      {/* 2. INPUT NILAI RAPOR SEMESTER 1 - 5 */}
+      {/* 2. INPUT NILAI RAPOR SEMESTER 1 - 5 (OPSIONAL / OPSI GUNAKAN ATAU TIDAK) */}
       <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+            <div className={`p-2 rounded-xl transition-colors ${useRapor ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
               <Table className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-lg">2. Input Nilai Rapor Manual (Semester 1 - 5)</h3>
-              <p className="text-slate-500 text-xs">
-                Masukkan nilai mata pelajaran. Analisis tetap dapat berjalan optimal meskipun hanya <strong>Semester 1</strong> yang diisi!
+              <div className="flex items-center space-x-2">
+                <h3 className="font-bold text-slate-900 text-lg">2. Input Nilai Rapor (Semester 1 - 5)</h3>
+                <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${useRapor ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-slate-200 text-slate-700 border-slate-300'}`}>
+                  {useRapor ? 'Status: Digunakan' : 'Status: Tidak Digunakan'}
+                </span>
+              </div>
+              <p className="text-slate-500 text-xs mt-0.5">
+                Pilih apakah nilai rapor akan disertakan dalam analisis atau analisis dijalankan murni berbasis tes psikologi/minat.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Tombol Opsi Gunakan / Tidak Menggunakan Nilai Rapor */}
+          <div className="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 shrink-0">
             <button
               type="button"
-              onClick={setOnlySem1Mode}
-              className="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5"
+              onClick={() => setUseRapor(true)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center space-x-1.5 ${
+                useRapor
+                  ? 'bg-emerald-600 text-white shadow-md'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Fokus 1 Semester (Sem 1 Only)</span>
+              <Check className="w-4 h-4" />
+              <span>Gunakan Rapor</span>
             </button>
             <button
               type="button"
-              onClick={clearAllRaporGrades}
-              className="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors"
+              onClick={() => setUseRapor(false)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center space-x-1.5 ${
+                !useRapor
+                  ? 'bg-rose-600 text-white shadow-md'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
-              Kosongkan Nilai
+              <X className="w-4 h-4" />
+              <span>Tidak Menggunakan Rapor</span>
             </button>
-            <div className="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs text-emerald-900 font-semibold flex items-center gap-1.5">
-              <Calculator className="w-4 h-4 text-emerald-600" />
-              <span>Rata-Rata Fleksibel</span>
-            </div>
           </div>
         </div>
 
-        {/* Informative Banner */}
-        <div className="bg-emerald-50/80 border-l-4 border-emerald-600 p-3.5 rounded-r-xl text-xs text-emerald-950 space-y-1">
-          <span className="font-bold block">💡 Fleksibilitas Pengisian Rapor:</span>
-          <p className="leading-relaxed">
-            Sistem secara otomatis menghitung rata-rata kumulatif berdasarkan semester yang terisi saja.
-            Jika siswa baru memiliki nilai <strong>Semester 1</strong>, Anda cukup mengisikan kolom Semester 1 dan mengosongkan Semester 2-5. Rekomendasi mata pelajaran Fase F dan perguruan tinggi akan langsung disesuaikan!
-          </p>
-        </div>
+        {useRapor ? (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+              <span className="font-semibold text-slate-700">Aksi Cepat Pengisian Rapor:</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={setOnlySem1Mode}
+                  className="bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Fokus 1 Semester (Sem 1 Only)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={clearAllRaporGrades}
+                  className="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors"
+                >
+                  Kosongkan Nilai
+                </button>
+                <div className="bg-emerald-100/80 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs text-emerald-950 font-bold flex items-center gap-1.5">
+                  <Calculator className="w-4 h-4 text-emerald-700" />
+                  <span>Rata-Rata Otomatis</span>
+                </div>
+              </div>
+            </div>
 
-        {/* Nilai Rapor Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="bg-slate-100/80 border-y border-slate-200 text-slate-700 font-bold uppercase">
-                <th className="py-2.5 px-3 min-w-[160px]">Mata Pelajaran</th>
-                <th className="py-2.5 px-2 text-center w-20">Sem 1</th>
-                <th className="py-2.5 px-2 text-center w-20">Sem 2</th>
-                <th className="py-2.5 px-2 text-center w-20">Sem 3</th>
-                <th className="py-2.5 px-2 text-center w-20">Sem 4</th>
-                <th className="py-2.5 px-2 text-center w-20">Sem 5</th>
-                <th className="py-2.5 px-3 text-center w-28 bg-emerald-100/60 text-emerald-950">Rata-Rata</th>
-                <th className="py-2.5 px-3 text-center w-28">Status Unggulan</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
-              {raporGrades.map((grade) => {
-                const isSelected = nilaiUnggulan.includes(grade.subject);
-                return (
-                  <tr key={grade.subject} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-2 px-3 font-semibold text-slate-800">{grade.subject}</td>
-                    <td className="py-1.5 px-1 text-center">
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        placeholder="-"
-                        value={grade.sem1 !== null && grade.sem1 !== undefined ? grade.sem1 : ''}
-                        onChange={(e) => handleGradeChange(grade.subject, 'sem1', e.target.value)}
-                        className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
-                      />
-                    </td>
-                    <td className="py-1.5 px-1 text-center">
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        placeholder="-"
-                        value={grade.sem2 !== null && grade.sem2 !== undefined ? grade.sem2 : ''}
-                        onChange={(e) => handleGradeChange(grade.subject, 'sem2', e.target.value)}
-                        className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
-                      />
-                    </td>
-                    <td className="py-1.5 px-1 text-center">
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        placeholder="-"
-                        value={grade.sem3 !== null && grade.sem3 !== undefined ? grade.sem3 : ''}
-                        onChange={(e) => handleGradeChange(grade.subject, 'sem3', e.target.value)}
-                        className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
-                      />
-                    </td>
-                    <td className="py-1.5 px-1 text-center">
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        placeholder="-"
-                        value={grade.sem4 !== null && grade.sem4 !== undefined ? grade.sem4 : ''}
-                        onChange={(e) => handleGradeChange(grade.subject, 'sem4', e.target.value)}
-                        className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
-                      />
-                    </td>
-                    <td className="py-1.5 px-1 text-center">
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        placeholder="-"
-                        value={grade.sem5 !== null && grade.sem5 !== undefined ? grade.sem5 : ''}
-                        onChange={(e) => handleGradeChange(grade.subject, 'sem5', e.target.value)}
-                        className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
-                      />
-                    </td>
-                    <td className="py-2 px-3 text-center bg-emerald-50/50">
-                      <span className={`font-mono font-extrabold text-xs px-2 py-0.5 rounded ${grade.rataRata ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'text-slate-400'}`}>
-                        {grade.rataRata !== null && grade.rataRata !== undefined ? grade.rataRata : '-'}
-                      </span>
-                    </td>
-                    <td className="py-2 px-3 text-center">
-                      <button
-                        type="button"
-                        onClick={() => toggleSubject(grade.subject)}
-                        className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-all ${
-                          isSelected
-                            ? 'bg-indigo-600 text-white border-indigo-700 shadow-xs'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
-                        }`}
-                      >
-                        {isSelected ? '★ Unggulan' : '+ Sorot'}
-                      </button>
-                    </td>
+            {/* Informative Banner */}
+            <div className="bg-emerald-50/80 border-l-4 border-emerald-600 p-3.5 rounded-r-xl text-xs text-emerald-950 space-y-1">
+              <span className="font-bold block">💡 Fleksibilitas Pengisian Rapor:</span>
+              <p className="leading-relaxed">
+                Sistem secara otomatis menghitung rata-rata kumulatif berdasarkan semester yang terisi saja.
+                Jika siswa baru memiliki nilai <strong>Semester 1</strong>, Anda cukup mengisikan kolom Semester 1 dan mengosongkan Semester 2-5. Rekomendasi mata pelajaran Fase F dan perguruan tinggi akan langsung disesuaikan!
+              </p>
+            </div>
+
+            {/* Nilai Rapor Table */}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="bg-slate-100/80 border-y border-slate-200 text-slate-700 font-bold uppercase">
+                    <th className="py-2.5 px-3 min-w-[160px]">Mata Pelajaran</th>
+                    <th className="py-2.5 px-2 text-center w-20">Sem 1</th>
+                    <th className="py-2.5 px-2 text-center w-20">Sem 2</th>
+                    <th className="py-2.5 px-2 text-center w-20">Sem 3</th>
+                    <th className="py-2.5 px-2 text-center w-20">Sem 4</th>
+                    <th className="py-2.5 px-2 text-center w-20">Sem 5</th>
+                    <th className="py-2.5 px-3 text-center w-28 bg-emerald-100/60 text-emerald-950">Rata-Rata</th>
+                    <th className="py-2.5 px-3 text-center w-28">Status Unggulan</th>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {raporGrades.map((grade) => {
+                    const isSelected = nilaiUnggulan.includes(grade.subject);
+                    return (
+                      <tr key={grade.subject} className="hover:bg-slate-50/80 transition-colors">
+                        <td className="py-2 px-3 font-semibold text-slate-800">{grade.subject}</td>
+                        <td className="py-1.5 px-1 text-center">
+                          <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            placeholder="-"
+                            value={grade.sem1 !== null && grade.sem1 !== undefined ? grade.sem1 : ''}
+                            onChange={(e) => handleGradeChange(grade.subject, 'sem1', e.target.value)}
+                            className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
+                          />
+                        </td>
+                        <td className="py-1.5 px-1 text-center">
+                          <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            placeholder="-"
+                            value={grade.sem2 !== null && grade.sem2 !== undefined ? grade.sem2 : ''}
+                            onChange={(e) => handleGradeChange(grade.subject, 'sem2', e.target.value)}
+                            className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
+                          />
+                        </td>
+                        <td className="py-1.5 px-1 text-center">
+                          <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            placeholder="-"
+                            value={grade.sem3 !== null && grade.sem3 !== undefined ? grade.sem3 : ''}
+                            onChange={(e) => handleGradeChange(grade.subject, 'sem3', e.target.value)}
+                            className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
+                          />
+                        </td>
+                        <td className="py-1.5 px-1 text-center">
+                          <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            placeholder="-"
+                            value={grade.sem4 !== null && grade.sem4 !== undefined ? grade.sem4 : ''}
+                            onChange={(e) => handleGradeChange(grade.subject, 'sem4', e.target.value)}
+                            className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
+                          />
+                        </td>
+                        <td className="py-1.5 px-1 text-center">
+                          <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            placeholder="-"
+                            value={grade.sem5 !== null && grade.sem5 !== undefined ? grade.sem5 : ''}
+                            onChange={(e) => handleGradeChange(grade.subject, 'sem5', e.target.value)}
+                            className="w-16 px-1.5 py-1 text-center bg-slate-50 border border-slate-300 rounded-lg text-xs font-mono font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500"
+                          />
+                        </td>
+                        <td className="py-2 px-3 text-center bg-emerald-50/50">
+                          <span className={`font-mono font-extrabold text-xs px-2 py-0.5 rounded ${grade.rataRata ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'text-slate-400'}`}>
+                            {grade.rataRata !== null && grade.rataRata !== undefined ? grade.rataRata : '-'}
+                          </span>
+                        </td>
+                        <td className="py-2 px-3 text-center">
+                          <button
+                            type="button"
+                            onClick={() => toggleSubject(grade.subject)}
+                            className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-all ${
+                              isSelected
+                                ? 'bg-indigo-600 text-white border-indigo-700 shadow-xs'
+                                : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
+                            }`}
+                          >
+                            {isSelected ? '★ Unggulan' : '+ Sorot'}
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          <div className="bg-amber-50/90 border border-amber-200 p-4.5 rounded-xl text-amber-950 text-xs space-y-2">
+            <div className="flex items-center space-x-2 font-bold text-amber-900 text-sm">
+              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
+              <span>Mode Analisis Tanpa Nilai Rapor Aktif</span>
+            </div>
+            <p className="leading-relaxed text-slate-700">
+              Pengisian nilai rapor dinonaktifkan. <strong>Analisis pemetaan tetap dapat dijalankan 100% lengkap dan akurat</strong> berdasarkan kuesioner Gaya Belajar (VAK), 8 Kecerdasan Majemuk Howard Gardner, Tipe Karir Holland (RIASEC), serta Pilihan Mata Pelajaran Unggulan &amp; Cita-Cita Siswa.
+            </p>
+          </div>
+        )}
 
         {/* Selected Highlight Badge */}
         <div className="p-3.5 bg-indigo-50/60 rounded-xl border border-indigo-100 flex flex-wrap items-center justify-between gap-2 text-xs">
